@@ -1,0 +1,30 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+script = "script"
+test = "test"
+solc = "0.8.24"
+evm_version = "cancun"
+ffi = true
+fs_permissions = [{ access = "read", path = "./"}]
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/"
+]
+# Formatter
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = true
+int_types = "long"
+multiline_func_header = "params_first"
+
+
+# Build additional info (for Slither and verification)
+build_info = true
+extra_output = ["storageLayout", "evm.gas", "evm.assembly"]

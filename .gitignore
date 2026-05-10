@@ -1,0 +1,19 @@
+# Compiler output
+out/
+cache/
+broadcast/
+
+# Dependencies
+lib/
+node_modules/
+
+# Environment
+.env
+.cache/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.zip

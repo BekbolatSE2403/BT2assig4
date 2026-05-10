@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAO Governance dApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        h1 { text-align: center; color: #333; }
+        .section { background: white; border-radius: 8px; padding: 20px; margin: 15px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        button { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 14px; }
+        button:hover { background: #45a049; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .vote-btn-for { background: #4CAF50; }
+        .vote-btn-against { background: #f44336; }
+        .vote-btn-abstain { background: #FF9800; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; width: 300px; }
+        .info-row { display: flex; justify-content: space-between; margin: 8px 0; }
+        .label { font-weight: bold; color: #555; }
+        .value { color: #333; }
+        .proposal-card { border: 1px solid #ddd; border-radius: 5px; padding: 12px; margin: 10px 0; }
+        .state { display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 12px; }
+        .state-0 { background: #FFC107; color: #000; }
+        .state-1 { background: #2196F3; color: #fff; }
+        .state-4 { background: #4CAF50; color: #fff; }
+        .state-3 { background: #f44336; color: #fff; }
+        .state-5 { background: #9C27B0; color: #fff; }
+        .state-7 { background: #4CAF50; color: #fff; }
+    </style>
+</head>
+<body>
+    <h1>DAO Governance dApp</h1>
+
+    <div class="section">
+        <h2>Wallet Connection</h2>
+        <button id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+        <div id="walletInfo" style="display:none;">
+            <div class="info-row"><span class="label">Address:</span><span class="value" id="walletAddress"></span></div>
+            <div class="info-row"><span class="label">Network:</span><span class="value" id="networkName"></span></div>
+        </div>
+    </div>
+
+    <div class="section" id="tokenSection" style="display:none;">
+        <h2>Token Info</h2>
+        <div class="info-row"><span class="label">Token Balance:</span><span class="value" id="tokenBalance"></span></div>
+        <div class="info-row"><span class="label">Voting Power:</span><span class="value" id="votingPower"></span></div>
+        <div class="info-row"><span class="label">Current Delegate:</span><span class="value" id="currentDelegate"></span></div>
+        <div style="margin-top:10px;">
+            <input type="text" id="delegateAddress" placeholder="Delegate address (0x...)" />
+            <button onclick="delegateVotes()">Delegate Votes</button>
+        </div>
+        <div id="delegateResult" style="margin-top:5px; color: green;"></div>
+    </div>
+
+    <div class="section" id="proposalsSection" style="display:none;">
+        <h2>Active Proposals</h2>
+        <button onclick="loadProposals()">Refresh Proposals</button>
+        <div id="proposalsList"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
